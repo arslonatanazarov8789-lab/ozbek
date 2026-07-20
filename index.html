@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'zbekiston: Sohalar bo'yicha rivojlanish va o'zgarishlar dinamikasi</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="header-title">
+                <h1><i class="fa-solid fa-chart-line"></i> O'zbekiston <span>Islohotlar va O'zgarishlar</span></h1>
+                <p>Mashinasozlik, Oliy va Maktab ta'limi hamda Sanoat ishlab chiqarishi bo'yicha tahliliy ko'rsatkichlar</p>
+            </div>
+            <div class="header-badge">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Rasmiy va Tahliliy Ma'lumotlar Baza</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+
+        <div class="tabs-nav">
+            <button class="tab-btn active" data-tab="all">
+                <i class="fa-solid fa-grip"></i> Barcha Sohalar
+            </button>
+            <button class="tab-btn" data-tab="auto">
+                <i class="fa-solid fa-car"></i> Mashinasozlik
+            </button>
+            <button class="tab-btn" data-tab="education">
+                <i class="fa-solid fa-graduation-cap"></i> Oliy Ta'lim
+            </button>
+            <button class="tab-btn" data-tab="schools">
+                <i class="fa-solid fa-school"></i> Maktablar
+            </button>
+            <button class="tab-btn" data-tab="industry">
+                <i class="fa-solid fa-industry"></i> Sanoat & Ishlab Chiqarish
+            </button>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Yillik Avtomobil Chiqarish</span>
+                    <div class="kpi-icon blue"><i class="fa-solid fa-car-side"></i></div>
+                </div>
+                <div class="kpi-value">415,000+</div>
+                <div>
+                    <span class="kpi-badge up"><i class="fa-solid fa-arrow-trend-up"></i> +160% o'sish</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Oliy Ta'lim Qamrovi</span>
+                    <div class="kpi-icon green"><i class="fa-solid fa-user-graduate"></i></div>
+                </div>
+                <div class="kpi-value">42%</div>
+                <div>
+                    <span class="kpi-badge up"><i class="fa-solid fa-arrow-trend-up"></i> +33% o'sish</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">OTMlar Soni</span>
+                    <div class="kpi-icon purple"><i class="fa-solid fa-building-columns"></i></div>
+                </div>
+                <div class="kpi-value">210+</div>
+                <div>
+                    <span class="kpi-badge info"><i class="fa-solid fa-plus"></i> x2.7 baravar</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Sanoat Ishlab Chiqarishi</span>
+                    <div class="kpi-icon amber"><i class="fa-solid fa-gears"></i></div>
+                </div>
+                <div class="kpi-value">650+ Trln UZS</div>
+                <div>
+                    <span class="kpi-badge up"><i class="fa-solid fa-arrow-trend-up"></i> Yuqori sur'at</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-all" class="tab-content active">
+            <div class="charts-grid">
+                <div class="chart-card col-8">
+                    <div class="chart-header">
+                        <div class="chart-title-group">
+                            <h3><i class="fa-solid fa-car" style="color: #0284c7;"></i> Avtomobil Ishlab Chiqarish Dinamikasi (Mingtada)</h3>
+                            <p>An'anaviy va Elektromobillar hajmi</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="autoProductionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card col-4">
+                    <div class="chart-header">
+                        <div class="chart-title-group">
+                            <h3><i class="fa-solid fa-graduation-cap" style="color: #16a34a;"></i> Oliy Ta'lim Qamrovi (%)</h3>
+                            <p>Abituriyentlarning OTMlarga qabul darajasi</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="eduCoverageChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card col-6">
+                    <div class="chart-header">
+                        <div class="chart-title-group">
+                            <h3><i class="fa-solid fa-school" style="color: #9333ea;"></i> Zamonaviy Maktablar Soni</h3>
+                            <p>Prezident va Ixtisoslashtirilgan maktablar</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="schoolChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card col-6">
+                    <div class="chart-header">
+                        <div class="chart-title-group">
+                            <h3><i class="fa-solid fa-industry" style="color: #d97706;"></i> Sanoat Ishlab Chiqarish Tarkibi (%)</h3>
+                            <p>Tarmoqlar bo'yicha umumiy ulush</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="industryPieChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-auto" class="tab-content">
+            <div class="charts-grid">
+                <div class="chart-card col-12">
+                    <div class="chart-header">
+                        <div class="chart-title-group">
+                            <h3><i class="fa-solid fa-bolt" style="color: #0284c7;"></i> Elektromobillar va Gibrid Avtomobillar Salmogi</h3>
+                            <p>Yillar bo'yicha yashil transportga o'tish dinamikasi (dona)</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="evDetailedChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-education" class="tab-content">
+            <div class="charts-grid">
+                <div class="chart-card col-12">
+                    <div class="chart-header">
+                        <div class="chart-title-group">
+                            <h3><i class="fa-solid fa-university" style="color: #16a34a;"></i> OTMlar Turlari va Ularning O'sishi</h3>
+                            <p>Davlat, Xususiy va Xorijiy universitetlar filiallari</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="otmTypeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-schools" class="tab-content">
+            <div class="charts-grid">
+                <div class="chart-card col-12">
+                    <div class="chart-header">
+                        <div class="chart-title-group">
+                            <h3><i class="fa-solid fa-laptop-code" style="color: #9333ea;"></i> Maktablarda Raqamlashtirish (%)</h3>
+                            <p>Internet va kompyuter sinflari holati</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="schoolDigitalChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-industry" class="tab-content">
+            <div class="charts-grid">
+                <div class="chart-card col-12">
+                    <div class="chart-header">
+                        <div class="chart-title-group">
+                            <h3><i class="fa-solid fa-chart-area" style="color: #d97706;"></i> Umumiy Sanoat Ishlab Chiqarish Hajmi (Trln So'm)</h3>
+                            <p>O'zbekiston Respublikasi bo'yicha yillik sanoat ko'rsatkichi</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="industryGrowthChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 O'zbekiston Islohotlari va Rivojlanish Vizualizatsiya Interfeysi.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
